@@ -4,450 +4,287 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>805StreetFoods Support</title>
-    <meta name="description" content="Get help with the 805StreetFoods app — contact support, request vendor access, report issues, or manage your account.">
+    <meta name="description" content="Get help with the 805StreetFoods app for iPhone and Android: contact support, set up your business, report a problem, or delete your account.">
     <link rel="icon" type="image/png" href="https://805streetfoods.com/logo.png">
-
-    <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --brand-orange: #ff6600;
-            --brand-coral: #ff5a6c;
             --brand-hot-pink: #ff0080;
-            --glass-bg: rgba(255, 255, 255, 0.08);
-            --glass-bg-strong: rgba(255, 255, 255, 0.12);
-            --glass-border: rgba(255, 255, 255, 0.15);
+            --brand-coral: #ff5a6c;
+            --brand-orange: #ff6600;
+            --aurora-bg: #0d0d0d;
+            --mesh-gradient:
+                radial-gradient(ellipse 150% 100% at 50% 0%, rgba(255, 0, 128, 0.25) 0%, transparent 70%),
+                radial-gradient(ellipse 120% 80% at 85% 20%, rgba(255, 90, 108, 0.2) 0%, transparent 60%),
+                radial-gradient(ellipse 100% 80% at 15% 25%, rgba(255, 102, 0, 0.18) 0%, transparent 60%),
+                radial-gradient(ellipse 130% 100% at 75% 100%, rgba(255, 0, 128, 0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 110% 90% at 25% 90%, rgba(255, 102, 0, 0.12) 0%, transparent 65%);
             --text-primary: rgba(255, 255, 255, 0.95);
-            --text-secondary: rgba(255, 255, 255, 0.75);
-            --text-muted: rgba(255, 255, 255, 0.5);
+            --text-secondary: rgba(255, 255, 255, 0.8);
+            --text-muted: rgba(255, 255, 255, 0.6);
+            --font-display: 'Space Grotesk', -apple-system, sans-serif;
+            --font-body: 'Sora', -apple-system, sans-serif;
+            --glass-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.12),
+                0 8px 24px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.05);
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
-            min-height: 100vh;
+            font-family: var(--font-body);
+            line-height: 1.7;
             color: var(--text-primary);
-            line-height: 1.6;
-            background: linear-gradient(135deg,
-                #0a0a0f 0%,
-                #1a1a2e 25%,
-                #16213e 50%,
-                #1a1a2e 75%,
-                #0a0a0f 100%
-            );
-            background-attachment: fixed;
+            background: var(--aurora-bg);
+            min-height: 100vh;
+            overflow-x: hidden;
         }
-
         body::before {
             content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background:
-                radial-gradient(ellipse at 20% 20%, rgba(255, 0, 128, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 80%, rgba(255, 102, 0, 0.1) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 50%, rgba(255, 90, 108, 0.08) 0%, transparent 60%);
-            pointer-events: none;
+            inset: 0;
+            background: var(--mesh-gradient);
             z-index: -1;
+            pointer-events: none;
         }
+        a { color: var(--brand-coral); text-decoration: none; }
+        a:hover { text-decoration: underline; }
 
-        .back-link {
-            text-align: center;
-            padding: 20px;
-        }
-
-        .back-link a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.95rem;
-            display: inline-flex;
+        /* Navigation (same as 805streetfoods.com) */
+        .navbar { position: sticky; top: 0; z-index: 100; padding: 1rem 1.5rem; display: flex; justify-content: center; }
+        .navbar-inner {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.75rem 1.5rem;
+            display: flex;
             align-items: center;
-            gap: 8px;
-            transition: color 0.2s;
+            gap: 2rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08), 0 8px 32px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .nav-brand { display: flex; align-items: center; gap: 0.75rem; color: var(--text-primary); font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+        .nav-brand:hover { text-decoration: none; }
+        .nav-logo { width: 42px; height: 42px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+        .nav-links { display: flex; align-items: center; gap: 0.5rem; }
+        .nav-links a { color: var(--text-secondary); font-weight: 500; font-size: 0.95rem; padding: 0.5rem 1rem; border-radius: 9999px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-primary); background: rgba(255, 255, 255, 0.1); text-decoration: none; }
+        .nav-links a.btn-primary { color: #fff; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--brand-orange) 0%, var(--brand-coral) 50%, var(--brand-hot-pink) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 2px 8px rgba(255, 102, 0, 0.4), 0 8px 24px rgba(255, 0, 128, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            font-weight: 600;
         }
 
-        .back-link a:hover {
-            color: var(--brand-coral);
-        }
-
-        .container {
-            max-width: 700px;
-            margin: 0 auto 60px;
-            padding: 40px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-radius: 24px;
-            border: 1px solid var(--glass-border);
-            box-shadow:
-                0 20px 60px rgba(0, 0, 0, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                margin: 0 16px 40px;
-                padding: 24px;
-                border-radius: 20px;
-            }
-        }
-
-        .logo {
-            width: 100px;
-            height: 100px;
-            margin: 0 auto 20px;
-            border-radius: 22px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            display: block;
-        }
-
-        .logo-link {
-            display: block;
-            cursor: pointer;
-        }
-
-        h1 {
-            font-size: 2.2rem;
+        /* Page */
+        main { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+        .page-header { text-align: center; margin-bottom: 2.5rem; }
+        .page-header h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 7vw, 3.6rem);
             font-weight: 700;
-            text-align: center;
-            margin-bottom: 8px;
-            background: linear-gradient(135deg, var(--brand-orange), var(--brand-coral), var(--brand-hot-pink));
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.7) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
-        .subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin-bottom: 30px;
+        .page-header p { color: var(--text-muted); margin-top: 0.5rem; }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: var(--glass-shadow);
+            padding: 2.5rem;
         }
+        .intro { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 1rem; }
+        .toc { margin: 1.5rem 0 0.5rem; padding: 1.25rem 1.5rem; border-radius: 16px; background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .toc strong { font-family: var(--font-display); }
+        .toc ol { margin: 0.5rem 0 0 1.25rem; columns: 2; column-gap: 2rem; }
+        .toc li { margin: 0.15rem 0; break-inside: avoid; }
+        h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin: 2.5rem 0 0.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.12); scroll-margin-top: 6rem; }
+        h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin: 1.5rem 0 0.5rem; color: var(--text-primary); }
+        p { color: var(--text-secondary); margin: 0.5rem 0; }
+        ul { margin: 0.5rem 0 0.75rem 1.4rem; color: var(--text-secondary); }
+        li { margin: 0.35rem 0; }
+        li strong, p strong { color: var(--text-primary); font-weight: 600; }
+        .note { margin: 1rem 0; padding: 1rem 1.25rem; border-radius: 16px; background: rgba(255, 90, 108, 0.1); border: 1px solid rgba(255, 90, 108, 0.3); }
+        .note p { margin: 0; }
+        footer { text-align: center; padding: 0 1.5rem 3rem; color: var(--text-muted); font-size: 0.9rem; }
+        footer nav { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+        footer a { color: var(--text-secondary); }
 
-        h2 {
-            color: var(--text-primary);
-            margin-top: 36px;
-            margin-bottom: 16px;
-            font-size: 1.4rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        h2 i {
-            color: var(--brand-coral);
-        }
-
-        h3 {
-            color: var(--text-secondary);
-            margin-top: 24px;
-            margin-bottom: 12px;
-            font-size: 1.15rem;
-            font-weight: 600;
-        }
-
-        p {
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-            font-size: 1rem;
-        }
-
-        ul {
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-            padding-left: 24px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: var(--brand-coral);
-            text-decoration: none;
-            transition: opacity 0.2s;
-        }
-
-        a:hover {
-            opacity: 0.8;
-        }
-
-        strong {
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-
-        .highlight-box {
-            background: linear-gradient(135deg, rgba(255, 90, 108, 0.1), rgba(255, 0, 128, 0.05));
-            border-radius: 16px;
-            padding: 20px 24px;
-            margin-bottom: 24px;
-            border: 1px solid rgba(255, 90, 108, 0.3);
-        }
-
-        .highlight-box p:last-child {
-            margin-bottom: 0;
-        }
-
-        .highlight-box ul {
-            margin-bottom: 0;
-        }
-
-        .tag {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 999px;
-            background: var(--glass-bg-strong);
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            margin-right: 6px;
-            margin-top: 8px;
-            border: 1px solid var(--glass-border);
-        }
-
-        .nav-footer {
-            text-align: center;
-            margin-top: 40px;
-            padding-top: 24px;
-            border-top: 1px solid var(--glass-border);
-        }
-
-        .nav-footer a {
-            margin: 0 12px;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-        }
-
-        .nav-footer a:hover {
-            color: var(--brand-coral);
-        }
-
-        .footer {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 30px;
-            text-align: center;
-        }
-
-        .social-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
-            background: var(--glass-bg-strong);
-            border-radius: 12px;
-            border: 1px solid var(--glass-border);
-            margin-top: 8px;
-            transition: all 0.2s;
-        }
-
-        .social-link:hover {
-            background: linear-gradient(135deg, rgba(255, 90, 108, 0.2), rgba(255, 0, 128, 0.1));
-            border-color: rgba(255, 90, 108, 0.4);
-        }
-
-        .social-link i {
-            font-size: 1.2rem;
+        @media (max-width: 760px) {
+            .navbar { padding: 0.75rem; }
+            .navbar-inner { gap: 0.75rem; padding: 0.5rem 0.75rem; }
+            .nav-brand span { display: none; }
+            .nav-links { gap: 0.15rem; }
+            .nav-links a { padding: 0.4rem 0.6rem; font-size: 0.85rem; }
+            .nav-links a.hide-mobile { display: none; }
+            .glass-card { padding: 1.5rem; }
+            .toc ol { columns: 1; }
         }
     </style>
 </head>
 <body>
-    <div class="back-link">
-        <a href="https://805streetfoods.com">
-            <i class="ph ph-arrow-left"></i>
-            Back to 805StreetFoods
-        </a>
-    </div>
-    <div class="container">
-        <a href="https://805streetfoods.com" class="logo-link">
-            <img src="https://805streetfoods.com/logo.png" alt="805StreetFoods" class="logo">
-        </a>
-        <h1>Support</h1>
-        <p class="subtitle">Your local food truck companion for California's 805</p>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="https://805streetfoods.com" class="nav-brand">
+                <img src="https://805streetfoods.com/logo.png" alt="805StreetFoods" class="nav-logo">
+                <span>805StreetFoods</span>
+            </a>
+            <nav class="nav-links">
+                <a href="https://805streetfoods.com/events.html" class="hide-mobile">Events</a>
+                <a href="https://805streetfoods.com/venues.html" class="hide-mobile">Venues</a>
+                <a href="https://privacy.805streetfoods.com">Privacy</a>
+                <a href="https://apps.apple.com/us/app/805streetfoods/id6753191474" class="btn-primary">Get the App</a>
+            </nav>
+        </div>
+    </header>
 
-        <div class="highlight-box">
-            <p><strong>Need help quickly?</strong><br>
-            Email us anytime at
-            <a href="mailto:admin@805streetfoods.com">admin@805streetfoods.com</a></p>
-            <p>
-                <span class="tag">App Users</span>
-                <span class="tag">Vendors</span>
-                <span class="tag">Venues</span>
-                <span class="tag">Admins</span>
-            </p>
+    <main>
+        <div class="page-header">
+            <h1>Support</h1>
+            <p>Your local food truck companion for California's 805</p>
         </div>
 
-        <h2><i class="ph-duotone ph-lifebuoy"></i> How We Can Help</h2>
-        <p>805StreetFoods has different tools for different people: food truck fans, vendors, venues, and admins.
-        Here are the most common things we help with:</p>
+        <article class="glass-card">
+            <div class="note">
+                <p><strong>Need help?</strong> Email <a href="mailto:admin@805streetfoods.com">admin@805streetfoods.com</a> anytime. A real person reads every message.</p>
+            </div>
 
-        <h3>For Food Truck Fans (App Users)</h3>
-        <ul>
-            <li>Questions about today's or upcoming truck schedules</li>
-            <li>Reporting incorrect event times, locations, or truck details</li>
-            <li>Issues with map, location permissions, or check-ins</li>
-            <li>Help with favorites, notifications, or badges</li>
-            <li>Questions about your account or sign-in (Apple, Google, email)</li>
-        </ul>
+            <div class="toc">
+                <strong>On this page</strong>
+                <ol>
+                    <li><a href="#fans">Using the App</a></li>
+                    <li><a href="#sign-in">Signing In</a></li>
+                    <li><a href="#business">Trucks, Makers &amp; Venues</a></li>
+                    <li><a href="#billing">Plans &amp; Billing</a></li>
+                    <li><a href="#data">Your Account &amp; Data</a></li>
+                    <li><a href="#delete">Delete Your Account</a></li>
+                    <li><a href="#bugs">Report a Problem</a></li>
+                    <li><a href="#about">About the App</a></li>
+                </ol>
+            </div>
 
-        <h2><i class="ph-duotone ph-key"></i> Account Access & Authentication</h2>
-        <div class="highlight-box">
-            <p><strong>How to sign in:</strong></p>
+            <h2 id="fans">1. Using the App</h2>
+            <p>We can help with anything in the app, including:</p>
             <ul>
-                <li><strong>Sign in with Apple</strong> (recommended)</li>
-                <li><strong>Sign in with Google</strong></li>
-                <li><strong>Email/password accounts:</strong> Available by request only</li>
+                <li>Today's and upcoming truck schedules, venues, and events</li>
+                <li>A wrong time, location, or truck detail (you can also use "Report an Issue" in the app)</li>
+                <li>Favorites, truck alerts, and notifications</li>
+                <li>Check-ins, your passport, and badges</li>
+                <li>Best of the 805 voting and "Going"</li>
+                <li>Ordering ahead from trucks that take online orders</li>
+                <li>Sending a catering inquiry to a truck</li>
             </ul>
-        </div>
+            <h3>Check-ins</h3>
+            <p>Check in when you're at a truck. With location on, the app verifies you're close by: within a quarter mile with precise location, or within 1 mile with approximate location. You can also scan the truck's check-in QR code. Your location stays on your device.</p>
+            <h3>Notifications</h3>
+            <p>Favorite a truck to get its alerts. To quiet one truck without unfavoriting it, tap the bell on its page. You can turn notification types on or off in the app's settings, or turn them all off in your phone's settings.</p>
+            <h3>Orders and catering</h3>
+            <p>Orders and payment go through the truck's Square checkout, and the truck makes your food. For questions about an order, contact the truck first. Catering inquiries go straight to the truck owner, who replies to you by email or phone.</p>
 
-        <h3>OAuth-Only Authentication Model</h3>
-        <p>
-            805StreetFoods uses <strong>OAuth-only authentication</strong> for enhanced security. This means:
-        </p>
-        <ul>
-            <li><strong>No self-service password accounts:</strong> Users cannot create email/password accounts themselves in the app</li>
-            <li><strong>Request an account:</strong> If you prefer not to use Apple or Google sign-in,
-                email <a href="mailto:admin@805streetfoods.com">admin@805streetfoods.com</a> and we'll manually create an account for you</li>
-            <li><strong>No password reset:</strong> We do not offer password reset functionality. This is an intentional
-                security decision that eliminates password reset exploits and credential stuffing attacks</li>
-            <li><strong>Locked out?</strong> If you can't access your Apple or Google account, contact those providers for
-                account recovery. For email/password accounts created by our team, email us for assistance</li>
-        </ul>
+            <h2 id="sign-in">2. Signing In</h2>
+            <ul>
+                <li><strong>iPhone:</strong> Sign in with Apple or Sign in with Google.</li>
+                <li><strong>Android:</strong> Sign in with Google.</li>
+                <li><strong>Email and password:</strong> Available on request. Email us and we'll set it up.</li>
+            </ul>
+            <p>You don't need an account to browse trucks, venues, and events.</p>
+            <div class="note">
+                <p><strong>Locked out?</strong> Apple and Google handle sign-in, so there's no 805StreetFoods password to reset. If you can't get into your Apple or Google account, recover it with them first. If we created an email and password account for you, email us and we'll help.</p>
+            </div>
 
-        <h3>Why OAuth-Only?</h3>
-        <p>This approach provides several security benefits:</p>
-        <ul>
-            <li>Eliminates password reset attack vectors</li>
-            <li>Prevents credential stuffing and password reuse attacks</li>
-            <li>Leverages Apple and Google's industry-leading security infrastructure</li>
-            <li>Automatic two-factor authentication support through OAuth providers</li>
-            <li>Breach monitoring and account protection managed by your OAuth provider</li>
-        </ul>
+            <h2 id="business">3. Trucks, Makers &amp; Venues</h2>
+            <h3>Get your business on 805StreetFoods</h3>
+            <p>Food trucks, carts, bakeries, makers, farms, and other local businesses can request a page right in the app. You'll give us your business name, what you sell, and your Instagram handle, then pick a logo, banner, and photos. To confirm the business is yours, you send us a 6-digit code by Instagram direct message. A person reviews every request.</p>
+            <h3>Already on 805StreetFoods?</h3>
+            <p>We can help with:</p>
+            <ul>
+                <li>Editing your page: logo, banner, photos, menu, links, and dietary tags</li>
+                <li>Adding, editing, or canceling events, including uploading a picture of your schedule</li>
+                <li>Online ordering with Square</li>
+                <li>Catering inquiries and your truck website</li>
+                <li>Venue pages and venue events</li>
+            </ul>
 
-        <h2><i class="ph-duotone ph-truck"></i> For Vendors & Venues</h2>
-        <ul>
-            <li>Requesting vendor access for your food truck or venue</li>
-            <li>Help editing truck or venue profiles (logos, photos, links, dietary tags)</li>
-            <li>Scheduling, editing, or canceling events</li>
-            <li>Understanding Basic vs. Pro vendor features</li>
-            <li>Questions about featured placement and visibility</li>
-        </ul>
+            <h2 id="billing">4. Plans &amp; Billing</h2>
+            <p>Business plans are Free, Basic, Pro, and Pro+. Plans and featured placement are managed on our vendor website, not through App Store or Google Play purchases.</p>
+            <p>If you email us about billing, please include:</p>
+            <ul>
+                <li>The email address you sign in with</li>
+                <li>Your truck or venue name</li>
+                <li>What changed, or what you expected to see</li>
+            </ul>
 
-        <h3>Subscriptions & Billing (Vendors)</h3>
-        <p>
-            Vendor subscriptions and featured placement are managed on our external vendor site,
-            not through Apple's in-app purchases.
-        </p>
-        <ul>
-            <li>Questions about your current subscription tier (Free, Basic, Pro)</li>
-            <li>Issues with access to Pro features (photos, notifications, status updates)</li>
-            <li>Featured boost visibility or expiration questions</li>
-            <li>Billing or subscription changes made on the vendor website</li>
-        </ul>
-        <p>
-            If you email us about billing, please include:
-        </p>
-        <ul>
-            <li>The email address you use to sign in</li>
-            <li>Your truck or venue name(s)</li>
-            <li>A short description of what changed or what you expected to see</li>
-        </ul>
+            <h2 id="data">5. Your Account &amp; Data</h2>
+            <p>Email <a href="mailto:admin@805streetfoods.com">admin@805streetfoods.com</a> to:</p>
+            <ul>
+                <li>Get help getting into your account</li>
+                <li>Change profile details you can't edit in the app</li>
+                <li>Get a copy of your data (favorites, check-ins, ratings, and more)</li>
+                <li>Delete your account (or use the steps below)</li>
+            </ul>
+            <p>Our <a href="https://privacy.805streetfoods.com">Privacy Policy</a> explains what we collect and why.</p>
 
-        <h2><i class="ph-duotone ph-user-circle"></i> Account & Data Requests</h2>
-        <p>
-            You can always contact us about your account or your data at
-            <a href="mailto:admin@805streetfoods.com">admin@805streetfoods.com</a>.
-        </p>
-        <ul>
-            <li>Help accessing your account if you're locked out</li>
-            <li>Updating your profile information if you can't do it in the app</li>
-            <li>Requesting a copy of your data (favorites, check-ins, ratings, etc.)</li>
-            <li>Requesting account deletion and data removal where possible</li>
-        </ul>
+            <h2 id="delete">6. Delete Your 805StreetFoods Account</h2>
+            <p>You can delete your 805StreetFoods account and its data at any time.</p>
+            <h3>In the app</h3>
+            <ul>
+                <li><strong>iPhone:</strong> You tab, then My Account, then Delete Account</li>
+                <li><strong>Android:</strong> You tab, then Delete account</li>
+            </ul>
+            <h3>By email</h3>
+            <p>Write to <a href="mailto:admin@805streetfoods.com?subject=Delete%20my%20805StreetFoods%20account">admin@805streetfoods.com</a> from the email address you sign in with and ask us to delete your account. We'll confirm by email once it's done.</p>
+            <h3>What gets deleted right away</h3>
+            <ul>
+                <li>Your account and sign-in</li>
+                <li>Favorites, check-ins, your passport and badges</li>
+                <li>Ratings and Best of the 805 votes</li>
+                <li>Order history, issue reports, and truck suggestions</li>
+            </ul>
+            <h3>What we keep</h3>
+            <ul>
+                <li>Totals that can't be tied back to you, like vote standings and "Going" counts</li>
+                <li>Truck and venue pages you manage, which stay up for the business (email us if you want those removed too)</li>
+            </ul>
+            <p>You can also remove some data without deleting your account: unfavorite trucks and venues, turn off a truck's alerts, or undo "Going" in the app, or email us.</p>
 
-        <h2 id="delete-account"><i class="ph-duotone ph-trash"></i> Delete Your 805StreetFoods Account</h2>
-        <p>You can delete your 805StreetFoods account and its data at any time.</p>
-        <p><strong>In the app:</strong></p>
-        <ul>
-            <li>iPhone: You tab, then My Account, then Delete Account</li>
-            <li>Android: You tab, then Delete account</li>
-        </ul>
-        <p>
-            <strong>By email:</strong> write to
-            <a href="mailto:admin@805streetfoods.com?subject=Delete%20my%20805StreetFoods%20account">admin@805streetfoods.com</a>
-            from the email address you sign in with and ask us to delete your account.
-            We'll confirm by email once it's done.
-        </p>
-        <p><strong>What gets deleted right away:</strong></p>
-        <ul>
-            <li>Your account and sign-in</li>
-            <li>Favorites, check-ins, your passport and badges</li>
-            <li>Ratings and Best of the 805 votes</li>
-            <li>Order history, issue reports, and truck suggestions</li>
-        </ul>
-        <p><strong>What we keep:</strong></p>
-        <ul>
-            <li>Totals that can't be tied back to you, like vote standings and "Going" counts</li>
-            <li>Truck and venue pages you manage, which stay up for the business (email us if you want those removed too)</li>
-        </ul>
-        <p>
-            You can also remove some data without deleting your account: unfavorite trucks and venues,
-            turn off a truck's alerts, or undo "Going" in the app, or email us.
-        </p>
+            <h2 id="bugs">7. Report a Problem</h2>
+            <p>When something isn't working, details help us fix it fast. If you can, include:</p>
+            <ul>
+                <li>What you were trying to do (for example "check in", "favorite a truck", "edit an event")</li>
+                <li>What happened instead (an error message, a blank screen, a crash, wrong info)</li>
+                <li>Your phone model and whether it's iPhone (iOS version) or Android (Android version)</li>
+                <li>About when it happened</li>
+                <li>Screenshots, if you're comfortable sharing them</li>
+            </ul>
 
-        <h2><i class="ph-duotone ph-bug"></i> Reporting a Bug or Issue</h2>
-        <p>When something isn't working, details really help us fix it quickly.
-        If you can, please include in your email:</p>
-        <ul>
-            <li>What you were trying to do (for example: "check in", "favorite a truck", "edit an event")</li>
-            <li>What happened instead (error message, blank screen, crash, wrong data, etc.)</li>
-            <li>Your device model and iOS version (if you know it)</li>
-            <li>Approximate date/time the problem occurred</li>
-            <li>Screenshots if you're comfortable sharing them</li>
-        </ul>
+            <h2 id="about">8. About the App</h2>
+            <ul>
+                <li><strong>iPhone:</strong> Version 2.1, <a href="https://apps.apple.com/us/app/805streetfoods/id6753191474">available on the App Store</a></li>
+                <li><strong>Android:</strong> Coming soon to Google Play</li>
+                <li><strong>Instagram:</strong> <a href="https://instagram.com/805streetfoods">@805streetfoods</a></li>
+            </ul>
+        </article>
+    </main>
 
-        <h2><i class="ph-duotone ph-scroll"></i> Legal & Privacy</h2>
-        <p>
-            You can review our full legal and privacy documents here:
-        </p>
-        <ul>
-            <li><a href="https://privacy.805streetfoods.com" target="_blank">Privacy Policy</a></li>
-            <li><a href="https://805streetfoods.com/terms.html" target="_blank">Terms of Service</a></li>
-        </ul>
-
-        <h2><i class="ph-duotone ph-instagram-logo"></i> Follow Us</h2>
-        <p>
-            Stay connected on Instagram:
-        </p>
-        <a href="https://instagram.com/805streetfoods" target="_blank" class="social-link">
-            <i class="ph-duotone ph-instagram-logo"></i>
-            @805StreetFoods
-        </a>
-
-        <h2><i class="ph-duotone ph-info"></i> App Info</h2>
-        <p>
-            Version 1.1.x — Available on the <a href="https://apps.apple.com/us/app/805streetfoods/id6753191474" target="_blank">App Store</a><br>
-            &copy; 2026 805StreetFoods
-        </p>
-
-        <div class="nav-footer">
+    <footer>
+        <nav>
             <a href="https://805streetfoods.com">Home</a>
             <a href="https://privacy.805streetfoods.com">Privacy Policy</a>
             <a href="https://805streetfoods.com/terms.html">Terms of Service</a>
-        </div>
-
-        <p class="footer">
-            Built locally with love in California's 805.
-        </p>
-    </div>
+        </nav>
+        <p>&copy; 2026 805StreetFoods. Built locally in California's 805.</p>
+    </footer>
 </body>
 </html>
